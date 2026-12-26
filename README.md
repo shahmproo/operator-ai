@@ -38,8 +38,8 @@ Then type: `2 chicken burgers and a cold drink` — or `menu`.
 - [x] **Week 1 — Foundation:** menu/stock/orders database, Sales Agent
       (order parsing, totals, stock checks, human handoff), WhatsApp-style
       simulator, unit tests
-- [ ] Week 2 — Inventory + Payments agents, owner dashboard
-- [ ] Week 3 — Manager Agent nightly report, real WhatsApp Business API
+- [x] **Week 2 — Full agent team:** Inventory + Payments + Manager agents, owner dashboard, WhatsApp webhook adapter
+- [ ] Week 3 — Live WhatsApp number + real payment gateway (JazzCash/Stripe)
 - [ ] Week 4 — Pilot with a real restaurant
 
 ## Tests

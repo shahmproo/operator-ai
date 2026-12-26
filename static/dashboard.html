@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OperatorAI — Owner Dashboard</title>
+<style>
+ body{font-family:system-ui,sans-serif;background:#0b141a;color:#e9edef;margin:0;padding:24px}
+ h1{font-size:22px} .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+ .card{background:#111b21;border:1px solid #222d34;border-radius:12px;padding:16px}
+ .card h2{font-size:15px;color:#53bdeb;margin:0 0 10px}
+ pre{white-space:pre-line;line-height:1.55;margin:0}
+ table{width:100%;border-collapse:collapse;font-size:14px}
+ td,th{padding:6px 4px;border-bottom:1px solid #222d34;text-align:left}
+ .low{color:#f15c6d;font-weight:600} .paid{color:#00a884}
+</style></head><body>
+<h1>OperatorAI — Owner Dashboard</h1>
+<div class="grid">
+ <div class="card"><h2>📊 Manager Agent — Tonight's Report</h2><pre id="report">Loading…</pre></div>
+ <div class="card"><h2>📦 Stock</h2><table id="stock"></table></div>
+ <div class="card"><h2>🧾 Recent Orders</h2><table id="orders"></table></div>
+</div>
+<script>
+async function load(){
+ const r=await (await fetch('/api/report')).json();
+ document.getElementById('report').textContent=r.report;
+ const menu=await (await fetch('/api/menu')).json();
+ document.getElementById('stock').innerHTML='<tr><th>Item</th><th>Price</th><th>Stock</th></tr>'+
+  menu.map(i=>`<tr><td>${i.name}</td><td>Rs ${i.price}</td><td class="${i.stock<=10?'low':''}">${i.stock}</td></tr>`).join('');
+ const orders=await (await fetch('/api/orders')).json();
+ document.getElementById('orders').innerHTML='<tr><th>#</th><th>Items</th><th>Total</th><th>Status</th></tr>'+
+  (orders.length?orders.map(o=>`<tr><td>${o.id}</td><td>${o.items}</td><td>Rs ${o.total}</td><td class="${o.status==='paid'?'paid':''}">${o.status}</td></tr>`).join('')
+   :'<tr><td colspan="4">No orders yet — try the chat demo.</td></tr>');
+}
+load();setInterval(load,5000);
+</script></body></html>
