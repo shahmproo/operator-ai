@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>OperatorAI — WhatsApp Business Simulator</title>
+<style>
+ body{font-family:system-ui,sans-serif;background:#0b141a;color:#e9edef;margin:0;display:flex;justify-content:center}
+ .phone{width:min(430px,100vw);height:100dvh;display:flex;flex-direction:column;background:#111b21}
+ header{padding:14px 16px;background:#202c33;font-weight:600}
+ header small{display:block;color:#8696a0;font-weight:400}
+ #chat{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:8px}
+ .msg{max-width:82%;padding:9px 12px;border-radius:10px;white-space:pre-line;line-height:1.45;font-size:15px}
+ .me{align-self:flex-end;background:#005c4b}
+ .bot{align-self:flex-start;background:#202c33}
+ .agent{font-size:11px;color:#53bdeb;margin-bottom:3px;font-weight:600}
+ form{display:flex;gap:8px;padding:12px;background:#202c33}
+ input{flex:1;border:0;border-radius:20px;padding:11px 16px;background:#2a3942;color:#e9edef;font-size:15px;outline:none}
+ button{border:0;border-radius:50%;width:44px;height:44px;background:#00a884;color:#fff;font-size:18px;cursor:pointer}
+</style></head><body>
+<div class="phone">
+ <header>OperatorAI Demo Restaurant<small>AI team online — Sales · Inventory · Payments · Manager</small></header>
+ <div id="chat"></div>
+ <form id="f"><input id="i" placeholder="Try: 2 chicken burgers and a cold drink" autocomplete="off"><button>➤</button></form>
+</div>
+<script>
+const chat=document.getElementById('chat');
+function add(text,cls,agent){const d=document.createElement('div');d.className='msg '+cls;
+ if(agent){const a=document.createElement('div');a.className='agent';a.textContent=agent;d.appendChild(a);}
+ d.appendChild(document.createTextNode(text));chat.appendChild(d);chat.scrollTop=chat.scrollHeight;}
+add("Assalam o alaikum! I'm the Sales Agent. Type 'menu' or just tell me your order.",'bot','Sales Agent');
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+ const v=document.getElementById('i').value.trim();if(!v)return;
+ add(v,'me');document.getElementById('i').value='';
+ const r=await fetch('/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},
+  body:JSON.stringify({customer:'Demo Customer',message:v})});
+ const d=await r.json();add(d.reply,'bot',d.agent);};
+</script></body></html>
